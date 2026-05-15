@@ -16,6 +16,14 @@ $('.page-scroll').on('click', function(e){
 });
 
 // parallax
+
+// ⚡ Bolt: Cache jQuery selectors to prevent redundant DOM queries on every scroll event
+var $jumbotronImg = $('.jumbotron img');
+var $jumbotronH1 = $('.jumbotron h1');
+var $jumbotronP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $thumbnails = $('.portfolio .thumbnail');
+
 $(window).on('load', function(){
 	$('.kiri').addClass('kiri-go');
 	$('.kanan').addClass('kanan-go')
@@ -24,29 +32,31 @@ $(window).on('load', function(){
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumbotronImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumbotronH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumbotronP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
-		
-		$('.portfolio .thumbnail').each(function(i) {
-			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
-			}, 180 * (i+1))
-
-		});
-
+	// ⚡ Bolt: Add state check (!hasClass('muncul-pending')) to prevent queuing redundant
+	// setTimeout calls on every scroll event once the threshold is met
+	if( wScroll > $portfolio.offset().top - 600 ) {
+		if (!$portfolio.hasClass('muncul-pending')) {
+			$portfolio.addClass('muncul-pending');
+			$thumbnails.each(function(i) {
+				setTimeout(function() {
+					$thumbnails.eq(i).addClass('muncul');
+				}, 180 * (i+1))
+			});
+		}
 	}
 
 });
