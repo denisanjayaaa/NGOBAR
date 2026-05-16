@@ -1,0 +1,3 @@
+## 2026-05-16 - jQuery Caching & State Tracking in Scroll Events
+**Learning:** High-frequency event handlers like `scroll` can cause severe performance degradation if they contain expensive DOM lookups (like `$('.jumbotron img')`) and state-mutating async callbacks without idempotency checks (e.g., repeatedly calling `setTimeout` to add a class).
+**Action:** Always cache jQuery selector lookups outside of scroll/resize event handlers. When using `setTimeout` within `.each` loops triggered by high-frequency events, use a state class (e.g. `pending`) to prevent duplicate timeouts from being enqueued.
