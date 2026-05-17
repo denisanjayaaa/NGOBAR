@@ -1,0 +1,3 @@
+## 2024-05-18 - Prevent Event Loop Flooding in Scroll Handlers
+**Learning:** Attaching `setTimeout` calls within high-frequency event listeners (like `scroll`) without tracking state can queue thousands of redundant asynchronous operations, flooding the event loop and degrading performance severely.
+**Action:** Always track state (e.g., check for a `pending` or `animating` class) before executing async operations inside a high-frequency handler to guarantee they run only once per cycle.
