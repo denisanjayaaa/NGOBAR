@@ -21,30 +21,41 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// Cache jQuery selectors to optimize performance inside high-frequency event handlers
+var $jumbotronImg = $('.jumbotron img');
+var $jumbotronH1 = $('.jumbotron h1');
+var $jumbotronP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $portfolioThumbnails = $('.portfolio .thumbnail');
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumbotronImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumbotronH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumbotronP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	if( wScroll > $portfolio.offset().top - 600 ) {
 		
-		$('.portfolio .thumbnail').each(function(i) {
-			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
-			}, 180 * (i+1))
-
+		$portfolioThumbnails.each(function(i) {
+			var $thumbnail = $(this);
+			// Optimize: Prevent queuing duplicate timeouts by checking for 'muncul' or 'pending' state
+			if (!$thumbnail.hasClass('muncul') && !$thumbnail.hasClass('pending')) {
+				$thumbnail.addClass('pending');
+				setTimeout(function() {
+					$thumbnail.addClass('muncul').removeClass('pending');
+				}, 180 * (i+1));
+			}
 		});
 
 	}
