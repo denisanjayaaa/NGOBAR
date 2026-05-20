@@ -21,30 +21,41 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// Cache selectors outside of high-frequency scroll event to prevent redundant DOM traversals
+var $jumbotronImg = $('.jumbotron img');
+var $jumbotronH1 = $('.jumbotron h1');
+var $jumbotronP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $thumbnails = $('.portfolio .thumbnail');
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumbotronImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumbotronH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumbotronP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	if( wScroll > $portfolio.offset().top - 600 ) {
 		
-		$('.portfolio .thumbnail').each(function(i) {
-			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
-			}, 180 * (i+1))
-
+		$thumbnails.each(function(i) {
+			var $this = $(this);
+			// Prevent redundant setTimeout calls inside scroll event by tracking state
+			if(!$this.hasClass('muncul') && !$this.hasClass('pending')) {
+				$this.addClass('pending');
+				setTimeout(function() {
+					$this.addClass('muncul');
+				}, 180 * (i+1));
+			}
 		});
 
 	}
