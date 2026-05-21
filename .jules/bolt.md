@@ -1,0 +1,3 @@
+## 2026-05-21 - [Event Loop Flooding in Scroll Handlers]
+**Learning:** Found a critical anti-pattern in the codebase where asynchronous `setTimeout` operations were being queued inside the high-frequency `$(window).scroll` event handler without any state tracking. This caused redundant timeouts to be scheduled on every scroll tick, flooding the event loop and potentially causing performance degradation or jank.
+**Action:** When implementing asynchronous or delayed operations inside high-frequency event handlers like 'scroll' or 'resize', always implement a state tracking mechanism (e.g., adding a 'pending' class or a boolean flag) to check if the operation has already been processed or is currently in the queue, preventing redundant executions.
