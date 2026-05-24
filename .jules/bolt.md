@@ -1,0 +1,3 @@
+## 2024-05-24 - Prevent Event Loop Flooding in Scroll Handlers
+**Learning:** Found a critical performance bottleneck in `3. parallax/js/script.js` where `setTimeout` was being repeatedly scheduled inside a high-frequency `$(window).scroll` event. This caused redundant DOM queries and flooded the event loop with thousands of timers when users scrolled past the portfolio section.
+**Action:** When queuing asynchronous operations (like `setTimeout`) inside high-frequency event handlers, always use a state tracking mechanism (e.g., adding a `.pending` class) to ensure the operation is only scheduled once per target element. Combined with caching jQuery selectors outside the event handler, this drastically reduces redundant computations.
