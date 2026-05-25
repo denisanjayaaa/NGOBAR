@@ -21,32 +21,42 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// Cache jQuery selectors to prevent redundant DOM traversals on every scroll
+var $jumbotronImg = $('.jumbotron img');
+var $jumbotronH1 = $('.jumbotron h1');
+var $jumbotronP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $portfolioThumbnail = $('.portfolio .thumbnail');
+var isPortfolioAnimating = false;
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumbotronImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumbotronH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumbotronP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
-		
-		$('.portfolio .thumbnail').each(function(i) {
-			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
-			}, 180 * (i+1))
-
-		});
-
+	if( wScroll > $portfolio.offset().top - 600 ) {
+		// Prevent event loop flooding by checking if animation is already running/done
+		if (!$portfolio.hasClass('pending') && !isPortfolioAnimating) {
+			$portfolio.addClass('pending');
+			isPortfolioAnimating = true;
+			$portfolioThumbnail.each(function(i) {
+				setTimeout(function() {
+					$portfolioThumbnail.eq(i).addClass('muncul');
+				}, 180 * (i+1))
+			});
+		}
 	}
 
 });
