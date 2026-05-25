@@ -1,0 +1,3 @@
+## 2024-05-25 - Scroll Event Optimizations
+**Learning:** In a vanilla jQuery architecture like this, binding intensive DOM manipulations and timers directly to high-frequency events like `scroll` without debouncing or state tracking causes severe event loop flooding. Specifically, queuing `setTimeout` inside an unguarded scroll threshold check repeatedly queues overlapping timers.
+**Action:** Always cache jQuery selectors outside of event handlers. Introduce a state tracking mechanism (e.g., a `pending` class or boolean flag) to prevent duplicate execution of animations or delayed events inside high-frequency scroll handlers.
