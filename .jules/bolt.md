@@ -1,0 +1,3 @@
+## 2024-05-24 - High-Frequency Scroll Event Loop Flooding
+**Learning:** Found a critical performance bottleneck where the `scroll` event handler continually evaluated an `if` condition and queued thousands of overlapping `setTimeout` calls for portfolio animation. Furthermore, it redundantly traversed the DOM using jQuery selectors on every single scroll event.
+**Action:** Always cache jQuery selectors outside of high-frequency event handlers. For asynchronous operations triggered by scrolling (like animations), implement a state-tracking class (e.g., `.hasClass('animating')`) to prevent the event loop from being flooded with redundant tasks.
