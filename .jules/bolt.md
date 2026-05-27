@@ -1,0 +1,3 @@
+## 2024-05-28 - Avoid Event Loop Flooding inside Scroll Handlers
+**Learning:** This codebase places a `setTimeout` inside a jQuery `each` loop within a high-frequency `scroll` event to create a delayed animation effect. However, because it lacks a state check, scrolling past the threshold repeatedly queues hundreds of redundant `setTimeout` callbacks, flooding the event loop and hurting scroll performance. Furthermore, redundant DOM queries were happening on every scroll frame.
+**Action:** When implementing scroll-based delayed animations, always use a tracking class (like `pending`) to ensure `setTimeout` is only queued once per element. Additionally, always cache jQuery selectors used inside `scroll` handlers to avoid unnecessary layout recalculations and DOM queries.
