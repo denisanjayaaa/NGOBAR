@@ -16,6 +16,17 @@ $('.page-scroll').on('click', function(e){
 });
 
 // parallax
+// ⚡ Bolt: Cache DOM elements to prevent redundant querying on every scroll event
+var $jumboImg = $('.jumbotron img');
+var $jumboH1 = $('.jumbotron h1');
+var $jumboP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $thumbnails = $('.portfolio .thumbnail');
+
+var portfolioOffset = $portfolio.length ? $portfolio.offset().top - 600 : 0;
+// ⚡ Bolt: State flag to prevent redundant setTimeouts from flooding event loop
+var isPortfolioAnimated = false;
+
 $(window).on('load', function(){
 	$('.kiri').addClass('kiri-go');
 	$('.kanan').addClass('kanan-go')
@@ -24,25 +35,29 @@ $(window).on('load', function(){
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	// ⚡ Bolt: Use cached selectors
+	$jumboImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumboH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumboP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	// ⚡ Bolt: Only run animation loop once when threshold is met
+	if( !isPortfolioAnimated && $portfolio.length && wScroll > portfolioOffset ) {
+		isPortfolioAnimated = true;
 		
-		$('.portfolio .thumbnail').each(function(i) {
+		$thumbnails.each(function(i) {
+			var $thumb = $(this); // ⚡ Bolt: Cache $(this) to avoid re-querying by index
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
+				$thumb.addClass('muncul');
 			}, 180 * (i+1))
 
 		});
