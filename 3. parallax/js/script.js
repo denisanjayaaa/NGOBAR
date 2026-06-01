@@ -21,28 +21,40 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// ⚡ Bolt: Cache selectors outside scroll event to prevent redundant DOM lookups
+var $jumbotronImg = $('.jumbotron img');
+var $jumbotronH1 = $('.jumbotron h1');
+var $jumbotronP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $thumbnails = $('.portfolio .thumbnail');
+
+// ⚡ Bolt: Track if portfolio animation has loaded to avoid event loop flooding
+var isPortfolioLoaded = false;
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumbotronImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumbotronH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumbotronP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	// ⚡ Bolt: Check flag before queuing more setTimeouts
+	if( !isPortfolioLoaded && wScroll > $portfolio.offset().top - 600 ) {
+		isPortfolioLoaded = true;
 		
-		$('.portfolio .thumbnail').each(function(i) {
+		$thumbnails.each(function(i) {
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
+				$thumbnails.eq(i).addClass('muncul');
 			}, 180 * (i+1))
 
 		});
