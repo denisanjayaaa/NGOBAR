@@ -1,0 +1,3 @@
+## 2024-06-03 - Caching jQuery Selectors & Throttling Async State
+**Learning:** High-frequency event listeners (like scroll events) cause extreme main-thread contention when performing redundant DOM traversals (e.g., `$('.selector')`) and queuing duplicate asynchronous tasks (like `setTimeout`) in a loop.
+**Action:** Always cache jQuery selectors as variables (`var $el = $('.el');`) outside of high-frequency event handlers. Implement state-tracking classes (e.g., `.addClass('pending')`) when initiating asynchronous state transitions to prevent flooding the JS event loop with redundant callbacks.
