@@ -1,0 +1,3 @@
+## 2024-05-24 - Caching jQuery selectors in high-frequency event handlers
+**Learning:** Calling jQuery selectors inside high-frequency event handlers like `scroll` causes redundant DOM traversals on every event trigger, which can severely impact rendering performance and cause stuttering. Using `setTimeout` inside a loop in a scroll event without a state tracking check can also cause event loop flooding by queuing redundant callbacks.
+**Action:** Always cache jQuery selectors in variables outside of high-frequency event handlers. When using `setTimeout` for animations or asynchronous operations inside these handlers, use a state tracking mechanism (like adding and checking for a 'pending' class) to prevent queuing redundant operations.
