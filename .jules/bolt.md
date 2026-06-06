@@ -1,0 +1,3 @@
+## 2024-06-06 - Prevent Redundant Timeouts in Scroll Handlers
+**Learning:** In high-frequency event handlers like `scroll`, queuing asynchronous operations (like `setTimeout`) without a state check can lead to event loop flooding and redundant executions, severely degrading performance.
+**Action:** Always use a state tracking mechanism (e.g., adding a 'loaded' or 'pending' class to the container element) when queuing delayed actions inside high-frequency event handlers to ensure they are only executed once.
