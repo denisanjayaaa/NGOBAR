@@ -21,28 +21,37 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// ⚡ Bolt: Cache selectors outside scroll handler to avoid redundant DOM traversals
+var $jumboImg = $('.jumbotron img');
+var $jumboH1 = $('.jumbotron h1');
+var $jumboP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $portfolioThumbnails = $('.portfolio .thumbnail');
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumboImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumboH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumboP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	// ⚡ Bolt: Track state to avoid redundant queued timeouts on every scroll event
+	if( !$portfolio.hasClass('loaded') && wScroll > $portfolio.offset().top - 600 ) {
+		$portfolio.addClass('loaded');
 		
-		$('.portfolio .thumbnail').each(function(i) {
+		$portfolioThumbnails.each(function(i) {
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
+				$portfolioThumbnails.eq(i).addClass('muncul');
 			}, 180 * (i+1))
 
 		});
