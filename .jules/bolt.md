@@ -1,0 +1,3 @@
+## 2024-05-19 - Redundant DOM Queries and Timeout Flooding in Scroll Events
+**Learning:** Found a critical performance bottleneck in `3. parallax/js/script.js` where high-frequency scroll events were executing multiple redundant DOM queries (e.g., `$('.jumbotron img')`) and repeatedly queueing `setTimeout` functions in a loop without checking if an operation was already pending, causing event loop flooding and janky scrolling.
+**Action:** Always cache jQuery selectors outside of scroll handlers. Use state tracking classes (e.g., `pending`) to prevent duplicate asynchronous operations (like `setTimeout`) from stacking in the queue when fired by high-frequency events.
