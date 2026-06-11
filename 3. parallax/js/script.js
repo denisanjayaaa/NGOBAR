@@ -21,28 +21,39 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// ⚡ Bolt: Cache DOM selectors outside scroll handler to prevent redundant DOM traversal
+var $jumboImg = $('.jumbotron img');
+var $jumboH1 = $('.jumbotron h1');
+var $jumboP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $thumbnails = $('.portfolio .thumbnail');
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	// ⚡ Bolt: Use cached selectors
+	$jumboImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumboH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumboP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	// ⚡ Bolt: Check if portfolio section is initialized to prevent duplicate setTimeout loops on every scroll event
+	if( !$portfolio.hasClass('is-animating') && wScroll > $portfolio.offset().top - 600 ) {
+		// ⚡ Bolt: Add state class
+		$portfolio.addClass('is-animating');
 		
-		$('.portfolio .thumbnail').each(function(i) {
+		$thumbnails.each(function(i) {
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
+				$thumbnails.eq(i).addClass('muncul');
 			}, 180 * (i+1))
 
 		});
