@@ -1,0 +1,3 @@
+## 2024-05-19 - Mitigate DOM Traversal and Event Loop Flooding in Scroll Listeners
+**Learning:** High-frequency event listeners (like `scroll` or `mousemove`) that perform redundant DOM querying (e.g., `$('.portfolio .thumbnail')`) and schedule asynchronous events unconditionally (e.g., `setTimeout()`) cause severe performance degradation by flooding the event loop and wasting CPU cycles.
+**Action:** Always cache jQuery selectors outside the event handler scope. Wrap asynchronous logic within high-frequency events with state tracking mechanisms (like adding a `.is-animating` class) to ensure execution occurs exactly once.
