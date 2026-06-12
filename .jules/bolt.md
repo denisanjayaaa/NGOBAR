@@ -1,0 +1,3 @@
+## 2024-06-12 - Avoiding DOM Traversal and Timer Flooding in Scroll Events
+**Learning:** High-frequency event listeners like `$(window).scroll()` can cause significant performance degradation when repeatedly querying the DOM (e.g., `$('.portfolio .thumbnail')`) or queuing asynchronous operations (e.g., `setTimeout()`). Redundant `setTimeout` calls flood the event loop, causing visual stuttering and high CPU usage.
+**Action:** Always cache jQuery selectors in variables outside of event handlers. Implement a state tracking mechanism (like adding a `pending` class) to prevent queuing identical `setTimeout` calls if an operation is already pending.
