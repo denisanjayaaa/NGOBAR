@@ -21,42 +21,43 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// Cache jQuery selectors to prevent redundant DOM traversals on scroll
+var $jumboImg = $('.jumbotron img');
+var $jumboH1 = $('.jumbotron h1');
+var $jumboP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $thumbnails = $('.portfolio .thumbnail');
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumboImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumboH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumboP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	if( wScroll > $portfolio.offset().top - 600 ) {
 		
-		$('.portfolio .thumbnail').each(function(i) {
-			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
-			}, 180 * (i+1))
-
+		$thumbnails.each(function(i) {
+			var $thumb = $(this);
+			// Prevent event loop flooding and redundant execution by checking if already pending or completed
+			if (!$thumb.hasClass('muncul') && !$thumb.hasClass('muncul-pending')) {
+				$thumb.addClass('muncul-pending');
+				setTimeout(function() {
+					$thumb.addClass('muncul').removeClass('muncul-pending');
+				}, 180 * (i+1));
+			}
 		});
 
 	}
 
 });
-
-
-
-
-
-
-
-
-
-
