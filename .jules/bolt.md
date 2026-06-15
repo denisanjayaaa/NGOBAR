@@ -1,0 +1,3 @@
+## 2024-06-15 - Uncontrolled async queues in scroll event handlers
+**Learning:** Attaching `setTimeout` callbacks inside high-frequency event handlers like `scroll` without a state tracking mechanism (like a boolean flag) causes event loop flooding and redundant execution, leading to significant performance degradation. Additionally, repeatedly querying the DOM with jQuery selectors inside scroll handlers is inefficient.
+**Action:** Always cache jQuery DOM selectors outside of high-frequency event handlers. Always implement a state tracking mechanism (e.g., `let isLoaded = false`) when conditionally triggering async operations within loops or scroll events to ensure they only queue once.
