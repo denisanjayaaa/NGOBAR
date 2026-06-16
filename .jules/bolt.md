@@ -1,0 +1,3 @@
+## 2024-06-16 - Prevent Redundant Scroll Event Processing
+**Learning:** Discovered a codebase-specific anti-pattern where a `setTimeout` loop was triggered on every scroll event once a certain scroll depth was reached. This happens because high-frequency events like `scroll` repeatedly execute their callbacks, causing redundant DOM queries and flooding the event loop with thousands of timeouts if state isn't tracked.
+**Action:** Always use a state tracking mechanism (e.g., boolean flag `portfolioShown = true`) when queuing asynchronous operations inside high-frequency event handlers. Additionally, cache jQuery selectors outside these handlers to minimize redundant DOM traversals.
