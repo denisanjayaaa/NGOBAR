@@ -1,0 +1,3 @@
+## 2024-06-20 - Prevent Redundant SetTimeout Executions in Scroll Handlers
+**Learning:** In the parallax scroll implementation, animating elements like portfolio thumbnails based on scroll position (`wScroll > offset`) within `$(window).scroll()` without a state flag repeatedly creates thousands of redundant `setTimeout` timers when scrolling down, severely flooding the event loop and hurting performance.
+**Action:** Always introduce a boolean flag (e.g., `isPortfolioAnimated`) to track the state of one-time animation sequences inside high-frequency event handlers, ensuring they only trigger exactly once.
