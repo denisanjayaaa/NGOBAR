@@ -18,45 +18,44 @@ $('.page-scroll').on('click', function(e){
 // parallax
 $(window).on('load', function(){
 	$('.kiri').addClass('kiri-go');
-	$('.kanan').addClass('kanan-go')
+	$('.kanan').addClass('kanan-go');
 });
+
+// Cache jQuery selectors outside the scroll event to prevent redundant DOM traversals (Bolt optimization)
+var $jumbotronImg = $('.jumbotron img');
+var $jumbotronH1 = $('.jumbotron h1');
+var $jumbotronP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $portfolioThumbnails = $('.portfolio .thumbnail');
+// State tracking to prevent redundant setTimeout queuing
+var portfolioAnimated = false;
 
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumbotronImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumbotronH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumbotronP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
-		
-		$('.portfolio .thumbnail').each(function(i) {
-			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
-			}, 180 * (i+1))
+	if( !portfolioAnimated && wScroll > $portfolio.offset().top - 600 ) {
+		portfolioAnimated = true; // Mark as animated to prevent re-triggering
 
+		$portfolioThumbnails.each(function(i) {
+			setTimeout(function() {
+				$portfolioThumbnails.eq(i).addClass('muncul');
+			}, 180 * (i+1));
 		});
 
 	}
 
 });
-
-
-
-
-
-
-
-
-
-

@@ -1,0 +1,3 @@
+## 2024-05-24 - Uncached jQuery selectors in scroll events
+**Learning:** Found an anti-pattern in the codebase where jQuery selectors (e.g., `$('.jumbotron img')`, `$('.portfolio .thumbnail')`) were evaluated directly inside high-frequency `scroll` event handlers. This leads to redundant DOM traversals on every scroll tick. Furthermore, `setTimeout` operations were queued without state tracking, potentially flooding the event loop.
+**Action:** Always cache jQuery selectors in variables outside of high-frequency event handlers. Implement state tracking (e.g., boolean flags) to prevent redundant executions of asynchronous operations within such handlers.
