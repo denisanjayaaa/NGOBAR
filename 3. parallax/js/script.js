@@ -21,28 +21,36 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// Cache DOM selectors to improve scroll performance
+var $jumboImg = $('.jumbotron img');
+var $jumboH1 = $('.jumbotron h1');
+var $jumboP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $thumbnails = $('.portfolio .thumbnail');
+var isPortfolioAppeared = false;
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumboImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumboH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumboP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
-		
-		$('.portfolio .thumbnail').each(function(i) {
+	if( !isPortfolioAppeared && wScroll > $portfolio.offset().top - 600 ) {
+		isPortfolioAppeared = true;
+		$thumbnails.each(function(i) {
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
+				$thumbnails.eq(i).addClass('muncul');
 			}, 180 * (i+1))
 
 		});
