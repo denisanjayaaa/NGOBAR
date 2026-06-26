@@ -16,6 +16,14 @@ $('.page-scroll').on('click', function(e){
 });
 
 // parallax
+// Cache selectors to prevent redundant DOM traversal on scroll
+var $jumboImg = $('.jumbotron img');
+var $jumboH1 = $('.jumbotron h1');
+var $jumboP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $portfolioThumbnails = $('.portfolio .thumbnail');
+var isPortfolioAnimated = false; // State tracking to prevent redundant setTimeout queuing
+
 $(window).on('load', function(){
 	$('.kiri').addClass('kiri-go');
 	$('.kanan').addClass('kanan-go')
@@ -24,39 +32,27 @@ $(window).on('load', function(){
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumboImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumboH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumboP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
-		
-		$('.portfolio .thumbnail').each(function(i) {
+	if( !isPortfolioAnimated && $portfolio.length && wScroll > $portfolio.offset().top - 600 ) {
+		isPortfolioAnimated = true; // Mark as animated so we don't queue timeouts again
+		$portfolioThumbnails.each(function(i) {
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
-			}, 180 * (i+1))
-
+				$portfolioThumbnails.eq(i).addClass('muncul');
+			}, 180 * (i+1));
 		});
-
 	}
 
 });
-
-
-
-
-
-
-
-
-
-

@@ -1,0 +1,3 @@
+## 2024-10-18 - Caching jQuery selectors in high-frequency events and avoiding setTimeout flooding
+**Learning:** In older jQuery codebases, DOM traversal (`$()`) inside high-frequency event listeners like `$(window).scroll()` is a major bottleneck. Additionally, executing `.each()` with `setTimeout` continuously inside a scroll event creates a queue flood of callbacks, causing the event loop to freeze or jitter.
+**Action:** Always cache jQuery selectors as variables outside of the event listeners. For triggered animations in scroll events, implement a boolean state flag (e.g., `isAnimated = true;`) to ensure the animation queuing only happens once instead of thousands of times per scroll.
