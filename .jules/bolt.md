@@ -1,0 +1,3 @@
+## 2024-05-13 - Preventing Redundant Async Executions in Scroll Handlers
+**Learning:** High-frequency event handlers like `scroll` can execute hundreds of times per second. If they trigger asynchronous operations (like `setTimeout`) inside loops without state tracking, it can flood the event loop and cause severe performance degradation or memory leaks, even after the intended effect is complete.
+**Action:** Always use a state tracking mechanism (e.g., adding a 'pending' class or boolean flags like `isPortfolioMuncul`) when queuing asynchronous operations inside high-frequency event handlers to prevent redundant executions.
