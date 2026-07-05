@@ -18,45 +18,41 @@ $('.page-scroll').on('click', function(e){
 // parallax
 $(window).on('load', function(){
 	$('.kiri').addClass('kiri-go');
-	$('.kanan').addClass('kanan-go')
+	$('.kanan').addClass('kanan-go');
 });
+
+// Cache jQuery selectors to minimize redundant DOM traversals during scroll
+var $jumbotronImg = $('.jumbotron img');
+var $jumbotronH1 = $('.jumbotron h1');
+var $jumbotronP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $portfolioThumbnails = $('.portfolio .thumbnail');
+// Boolean flag to track state and prevent redundant setTimeouts in scroll loop
+var isPortfolioMuncul = false;
 
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumbotronImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumbotronH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumbotronP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
-
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	if( !isPortfolioMuncul && wScroll > $portfolio.offset().top - 600 ) {
+		isPortfolioMuncul = true; // Mark as processed to prevent redundant iterations
 		
-		$('.portfolio .thumbnail').each(function(i) {
+		$portfolioThumbnails.each(function(i) {
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
-			}, 180 * (i+1))
-
+				$portfolioThumbnails.eq(i).addClass('muncul');
+			}, 180 * (i+1));
 		});
-
 	}
-
 });
-
-
-
-
-
-
-
-
-
-
