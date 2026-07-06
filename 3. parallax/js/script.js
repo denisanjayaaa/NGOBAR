@@ -21,28 +21,40 @@ $(window).on('load', function(){
 	$('.kanan').addClass('kanan-go')
 });
 
+// Cache DOM selectors to prevent redundant traversals on every scroll event
+var $jumbotronImg = $('.jumbotron img');
+var $jumbotronH1 = $('.jumbotron h1');
+var $jumbotronP = $('.jumbotron p');
+var $portfolio = $('.portfolio');
+var $portfolioThumbnails = $('.portfolio .thumbnail');
+
+// Calculate portfolio offset once, assuming static layout
+var portfolioOffset = $portfolio.length ? $portfolio.offset().top - 600 : 0;
+var isPortfolioAnimated = false; // Flag to prevent multiple queued timeouts
+
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	$jumbotronImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumbotronH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumbotronP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	if( !isPortfolioAnimated && $portfolio.length && wScroll > portfolioOffset ) {
+		isPortfolioAnimated = true; // Mark as animated to prevent re-queuing
 		
-		$('.portfolio .thumbnail').each(function(i) {
+		$portfolioThumbnails.each(function(i) {
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
+				$portfolioThumbnails.eq(i).addClass('muncul');
 			}, 180 * (i+1))
 
 		});
@@ -50,13 +62,3 @@ $(window).scroll(function(){
 	}
 
 });
-
-
-
-
-
-
-
-
-
-
