@@ -1,3 +1,12 @@
+// ⚡ Bolt: Cache DOM selectors outside high-frequency event handlers
+const $jumboImg = $('.jumbotron img');
+const $jumboH1 = $('.jumbotron h1');
+const $jumboP = $('.jumbotron p');
+const $portfolio = $('.portfolio');
+const $portfolioThumbnails = $('.portfolio .thumbnail');
+const portfolioOffset = $portfolio.offset().top - 600;
+let isPortfolioVisible = false;
+
 // event pada saat link di klik
 $('.page-scroll').on('click', function(e){
 
@@ -24,25 +33,28 @@ $(window).on('load', function(){
 $(window).scroll(function(){
 	var wScroll = $(this).scrollTop();
 
-	$('.jumbotron img').css({
+	// ⚡ Bolt: Use cached selectors instead of re-querying DOM on every scroll event
+	$jumboImg.css({
 		'transform': 'translate(0px, '+ wScroll / 4 +'%)'
 	});
 
-	$('.jumbotron h1').css({
+	$jumboH1.css({
 		'transform': 'translate(0px, '+ wScroll / 2 +'%)'
 	});
 
-	$('.jumbotron p').css({
+	$jumboP.css({
 		'transform': 'translate(0px, '+ wScroll / 1.2 +'%)'
 	});
 
 
 	// portfolio
-	if( wScroll > $('.portfolio').offset().top - 600 ) {
+	// ⚡ Bolt: Use state flag to prevent queuing redundant setTimeouts on every scroll event once visible
+	if( !isPortfolioVisible && wScroll > portfolioOffset ) {
+		isPortfolioVisible = true;
 		
-		$('.portfolio .thumbnail').each(function(i) {
+		$portfolioThumbnails.each(function(i) {
 			setTimeout(function() {
-				$('.portfolio .thumbnail').eq(i).addClass('muncul');
+				$portfolioThumbnails.eq(i).addClass('muncul');
 			}, 180 * (i+1))
 
 		});
@@ -50,13 +62,3 @@ $(window).scroll(function(){
 	}
 
 });
-
-
-
-
-
-
-
-
-
-
