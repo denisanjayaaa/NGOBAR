@@ -1,0 +1,3 @@
+## 2024-05-24 - Prevent setTimeout Flooding in Scroll Events
+**Learning:** Found a critical anti-pattern in the parallax script where `setTimeout` for portfolio item animations was repeatedly queued on every high-frequency scroll event once the threshold was passed, leading to event loop flooding and unnecessary execution overhead.
+**Action:** Always implement a state tracking mechanism (like a boolean flag `isPortfolioAnimated`) when triggering asynchronous tasks (such as `setTimeout`) from within high-frequency event listeners (like `scroll` or `mousemove`) to ensure the task is only queued once per intended interaction.
